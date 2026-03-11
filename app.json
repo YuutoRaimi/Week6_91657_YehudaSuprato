@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "StickerSmash",
-    "slug": "StickerSmash",
+    "name": "Week6_91657_YehudaSuprato",
+    "slug": "Week6_91657_YehudaSuprato",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "stickersmash",
+    "scheme": "Week6_91657_YehudaSuprato",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
