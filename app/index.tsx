@@ -1,59 +1,12 @@
 import { useState } from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TextInput,
-  View,
+  TouchableWithoutFeedback
 } from "react-native";
-
-interface CustomProps {
-  input: string;
-  onChange: (value: string) => void;
-}
-
-const CustomTextInput = ({ input, onChange }: CustomProps) => {
-  console.log(input);
-
-  return (
-    <View>
-      <Text>Name</Text>
-      <TextInput
-        placeholder="Input your name"
-        placeholderTextColor="black"
-        style={{
-          borderColor: "black",
-          borderWidth: 1,
-          padding: 10,
-          borderRadius: 8,
-        }}
-        onChangeText={onChange}
-      />
-    </View>
-  );
-};
-
-const CustomNIMInput = ({ input, onChange }: CustomProps) => {
-  console.log(input);
-
-  return (
-    <View>
-      <Text>NIM</Text>
-      <TextInput
-        placeholder="Input your NIM/Student ID"
-        placeholderTextColor="black"
-        style={{
-          borderColor: "black",
-          borderWidth: 1,
-          padding: 10,
-          borderRadius: 8,
-        }}
-        onChangeText={onChange}
-        keyboardType="numeric"
-      />
-    </View>
-  );
-};
+import { CustomNIMInput, CustomTextInput } from "./input";
 
 export default function Index() {
   const [name, setName] = useState("");
@@ -68,13 +21,15 @@ export default function Index() {
   };
 
   return (
-    <KeyboardAvoidingView behavior="position" style={styles.container}>
-      <Text style={styles.text}>
-        {name} - {nim}
-      </Text>
-      <CustomTextInput input={name} onChange={handleChangeMyName} />
-      <CustomNIMInput input={nim} onChange={handleChangeNim} />
-    </KeyboardAvoidingView>
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      <KeyboardAvoidingView behavior="position" style={styles.container}>
+        <Text style={styles.text}>
+          {name} - {nim}
+        </Text>
+        <CustomTextInput input={name} onChange={handleChangeMyName} />
+        <CustomNIMInput input={nim} onChange={handleChangeNim} />
+      </KeyboardAvoidingView>
+    </TouchableWithoutFeedback>
   );
 }
 
